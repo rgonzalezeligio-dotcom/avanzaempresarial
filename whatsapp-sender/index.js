@@ -34,14 +34,16 @@ const {
 // ───────────────────────── CONFIGURACIÓN ─────────────────────────
 
 // Código de país por defecto para números que vengan sin lada internacional.
-// 52 = México. Cámbialo si tus números son de otro país (34 España, 57 Colombia,
+// 57 = Colombia. Cámbialo si tus números son de otro país (52 México, 34 España,
 // 54 Argentina, 51 Perú, 56 Chile, 1 USA/Canadá, etc.).
-const CODIGO_PAIS = '52';
+const CODIGO_PAIS = '57';
 
 // Plantilla usada SOLO si el Excel no trae una columna "mensaje".
-// Usa {{columna}} para insertar datos de cada fila. Ejemplo de Excel con
-// columnas: numero | nombre  ->  "Hola {{nombre}}, ..."
-const MENSAJE_PLANTILLA = 'Hola {{nombre}}, te escribimos de Avanza Empresarial. {{texto}}';
+// Usa {{columna}} para insertar datos de cada fila. El Excel contactos.xlsx
+// trae las columnas: numero | titulo | nombre | municipio | partido
+const MENSAJE_PLANTILLA =
+  '{{titulo}} {{nombre}}, alcalde(sa) de {{municipio}}, reciba un cordial saludo de parte de Avanza Empresarial. ' +
+  'Nos gustaría compartirle información de su interés. Quedamos atentos.';
 
 // Pausa aleatoria entre mensajes (milisegundos). Mandar muy rápido aumenta el
 // riesgo de bloqueo. 8–20 segundos es un rango prudente para una sola tanda.
